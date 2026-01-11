@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Internet & Cloud Project</title>
+    <style>
+        /* Dark blue theme */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a1d3f; /* very dark blue */
+            margin: 0;
+            padding: 0;
+            color: #e0f7fa;
+        }
+
+        header {
+            background-color: #001f5b;
+            color: #e0f7fa;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 1.7rem;
+        }
+
+        section {
+            background-color: #001f5b;
+            margin: 20px auto;
+            padding: 25px;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        h1, h2 {
+            color: #00bfff;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: #00bfff;
+            color: #001f5b;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #009acd;
+        }
+
+        /* Interactive Diagram Styles */
+        .diagram {
+            position: relative;
+            height: 150px;
+            margin: 20px 0;
+        }
+
+        .device {
+            width: 120px;
+            height: 60px;
+            background-color: #00bfff;
+            color: #001f5b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            position: absolute;
+            user-select: none;
+        }
+
+        .arrow {
+            width: 60px;
+            text-align: center;
+            font-size: 28px;
+            color: #e0f7fa;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    🌐 Interactive Internet & Cloud Computing Project
+</header>
+
+<!-- Introduction -->
+<section>
+    <h2>Introduction to Cloud Computing & Data Transmission</h2>
+    <p>
+        Cloud computing allows users to access applications, software, and storage over the internet instead of relying on local drives. 
+        Data transmission is the process of sending information between devices. Transmission can occur in three ways: simplex (one-way), half-duplex (two-way but not simultaneous), or full-duplex (two-way simultaneously).  
+        Error-checking methods, such as parity and checksums, ensure data is transmitted accurately.
+    </p>
+    <button onclick="alert('Welcome to Cloud Computing & Data Transmission!')">Explore Concepts</button>
+</section>
+
+<!-- Internet Technologies -->
+<section>
+    <h2>Internet Technologies</h2>
+    <p>
+        <strong>DNS:</strong> The Domain Name System converts human-friendly website names into IP addresses. For example, www.google.com → 142.250.72.68.  
+        <strong>Significance:</strong> DNS and related internet technologies allow seamless browsing, communication, and secure data transfer worldwide.  
+        <strong>Virtual Networks:</strong> Virtual networks enable devices in different locations to communicate as if they were connected physically.
+    </p>
+    <button onclick="alert('Exploring Internet Technologies!')">Learn More</button>
+</section>
+
+<!-- Cloud Computing & Web Apps -->
+<section>
+    <h2>Cloud Computing & Web Apps</h2>
+    <p>
+        <strong>Client vs Server:</strong> Clients request resources (e.g., web browsers), and servers provide them. Example: YouTube (client) requests videos from the server.  
+        <strong>Pros:</strong> Access from anywhere, scalability, automatic backups.  
+        <strong>Cons:</strong> Depends on internet, possible privacy concerns, subscription costs.  
+        <strong>Tools:</strong> Google Drive, AWS, Microsoft Azure, React, Django.
+    </p>
+    <button onclick="alert('Discover Cloud Tools!')">Cloud Insights</button>
+</section>
+
+<!-- Data Transmission & Error Checking -->
+<section>
+    <h2>Data Transmission & Error Checking</h2>
+    <p>
+        <strong>USB:</strong> Allows fast data transfer and provides power to devices.  
+        <strong>Broadband:</strong> Fiber optic broadband transmits data using light, providing fast and reliable internet.  
+        <strong>Error Checking:</strong> Parity bits and checksums detect transmission errors to ensure data integrity.
+    </p>
+
+    <p><strong>Interactive Half-Duplex Diagram:</strong> (Drag devices and click to change color)</p>
+    <div class="diagram">
+        <div id="deviceA" class="device" style="left:50px; top:30px;" onclick="changeColor(this)" onmousedown="dragStart(event, this)">Device A</div>
+        <div id="deviceB" class="device" style="left:650px; top:30px;" onclick="changeColor(this)" onmousedown="dragStart(event, this)">Device B</div>
+        <div class="arrow" style="left:50%; top:50%;">⇄</div>
+    </div>
+    <button onclick="alert('Data Transmission Section Active!')">Test Transmission</button>
+</section>
+
+<!-- Cloud Integration -->
+<section>
+    <h2>Cloud Integration Simulation</h2>
+    <p>
+        Traditional storage uses local drives (HDDs/SSDs) accessible only on that device.  
+        Cloud storage keeps files on remote servers accessible from anywhere, allowing multiple device access, secure backups, and easy collaboration.
+    </p>
+    <button onclick="alert('File uploaded to cloud storage!')">Upload File</button>
+</section>
+
+<script>
+    // Change device color when clicked
+    function changeColor(element) {
+        const colors = ['#ff6f61', '#20c997', '#ffd700', '#ff6347', '#00bfff'];
+        element.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // Drag & Drop functionality
+    let offsetX, offsetY, draggingElement;
+
+    function dragStart(e, element) {
+        draggingElement = element;
+        offsetX = e.clientX - element.getBoundingClientRect().left;
+        offsetY = e.clientY - element.getBoundingClientRect().top;
+        document.addEventListener('mousemove', dragMove);
+        document.addEventListener('mouseup', dragEnd);
+    }
+
+    function dragMove(e) {
+        if (!draggingElement) return;
+        draggingElement.style.left = (e.clientX - offsetX) + 'px';
+        draggingElement.style.top = (e.clientY - offsetY) + 'px';
+    }
+
+    function dragEnd() {
+        document.removeEventListener('mousemove', dragMove);
+        document.removeEventListener('mouseup', dragEnd);
+        draggingElement = null;
+    }
+</script>
+
+</body>
+</html>
